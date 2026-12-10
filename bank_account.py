@@ -27,3 +27,17 @@ class BankAccount:
             raise ValueError("You don't have enough money.")
         
         self.balance -= amount
+
+
+if __name__ == "__main__":
+    account = BankAccount("Ali", 5000)
+    print(account.balance)          # 5000
+    account.deposit(2000)
+    print(account.balance)          # 7000
+    account.withdraw(1000)
+    print(account.balance)          # 6000
+
+    try:
+        account.balance = -500
+    except ValueError as e:
+        print("Caught:", e)         # Caught: Balance can't be negative.
